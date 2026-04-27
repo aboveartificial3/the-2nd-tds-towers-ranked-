@@ -147,7 +147,7 @@ const headers = [
     "#76f8f8"
   ]
 
-function ShopItem({ name, image }) {
+function ShopItem({ name, image }: { name: string; image: string }) {
   return (
     <div className="hover:scale-105 transition-transform cursor-pointer flex flex-col items-start gap-2">
       <img src={image} className="w-20 h-20" />
@@ -156,7 +156,7 @@ function ShopItem({ name, image }) {
   );
 }
 
-function ShopList({tier}) {
+function ShopList({tier}: {tier: number}) {
 
   
 
