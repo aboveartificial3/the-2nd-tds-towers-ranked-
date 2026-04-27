@@ -1,65 +1,207 @@
-import Image from "next/image";
+const columns = [
+    [ //T0
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+        { name: "DEMOMAN",  image: "https://i.ibb.co/d0GWvbbC/Default-Demoman-Icon2.webp" },
+        { name: "PAINTBALLER", image: "https://i.ibb.co/Fk645tp5/New-Paintballer-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+        { name: "SCOUT", image: "https://i.ibb.co/0yQT9fQY/Default-Scout3.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+        { name: "FREEZER", image: "https://i.ibb.co/5WrKbJkK/Reworked-Freezer-Icon.webp"},
+      ],
+    ],
+    [ //T0.5 
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+        { name: "SCOUT", image: "https://i.ibb.co/0yQT9fQY/Default-Scout3.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+        { name: "FREEZER", image: "https://i.ibb.co/5WrKbJkK/Reworked-Freezer-Icon.webp"},
+      ],
+    ],
+    [ //T1
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+      ],
+    ],
+    [ //T1.5
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+      ],
+    ],
+    [ //T2
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+      ],
+    ],
+    [ //T3
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+      ],
+    ],
+    [ //T4
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+      ],
+    ],
+    [ //T5
+      [
+        { name: "SHOTGUNNER",  image: "https://i.ibb.co/xKVQxXrB/Easter-Shotgunner-Icon.webp"},
+      ],
+      [
+        { name: "SNIPER", image: "https://i.ibb.co/MwHJMH5/Default-Sniper-Icon1.webp"},
+      ], 
+      [
+        { name: "PYROMANCER", image: "https://i.ibb.co/nMcFRGBT/Default-Pyromancer-Icon.webp"},
+        { name: "HUNTER", image: "https://i.ibb.co/bRNpq0C3/New-Hunter-Icon.webp"},
+      ],
+      [
+        { name: "ASSASSIN", image: "https://i.ibb.co/KpmkVJ1D/Assassin.webp"},
+      ],
+    ],
+  ];
 
-export default function Home() {
+const headers = [
+    "DPS",
+    "SPECIAL DPS",
+    "SUPPORT",
+    "CROWD CONTROL",
+  ]
+  const tierConvert = [
+    0, 0.5, 1, 1.5, 2, 3, 4, 5
+  ]
+  const tierColors = [
+    "#ef5350",
+    "#ec6563",
+    "#ffa967",
+    "#ffbe7c",
+    "#fed4a0",
+    "#bfff7f",
+    "#9df89d",
+    "#76f8f8"
+  ]
+
+function ShopItem({ name, image }) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="hover:scale-105 transition-transform cursor-pointer flex flex-col items-start gap-2">
+      <img src={image} className="w-20 h-20" />
+      <h2 className="font-bold text-white">{name}</h2>
     </div>
   );
+}
+
+function ShopList({tier}) {
+
+  
+
+  
+  return (
+    <div className="flex gap-6 bg-gray-200 p-2 ">
+      <div className="w-20  p-4 flex items-center justify-center text-[24px] font-bold" style={{ backgroundColor: tierColors[tier] }}>T{tierConvert[tier]}</div>
+      
+      {columns[tier].map((col, index) => (
+        <div key={index}>
+          {tier == 0 && <div  className="flex flex-col gap-4 bg-[#000000] p-4 min-w-[250px] text-white font-bold text-center">
+            {headers[index]}
+          </div>}
+          {tier != 0 && <div  className="flex flex-col gap-4  p-1 min-w-[250px] text-white font-bold text-center">
+          
+          </div>}
+          
+          <div  className="grid grid-cols-2 gap-2 bg-[#36373f] p-4 min-h-[300px]">
+            {col.map((tower, towerIndex) => (
+              <ShopItem key = {towerIndex} name= {tower.name} image={tower.image} />
+            ))}
+
+          </div>
+        </div>
+        
+      ))}
+    </div>
+  );
+}
+
+export default function home() {
+  return (
+    
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      
+      <h1></h1>
+      <ShopList tier={0} />
+      <ShopList tier={1} />
+      <ShopList tier={2} />
+      <ShopList tier={3} />
+      <ShopList tier={4} />
+      <ShopList tier={5} />
+      <ShopList tier={6} />
+      <ShopList tier={7} />
+
+    </div>
+  )
 }
